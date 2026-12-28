@@ -4,6 +4,8 @@ A small macOS menu bar app that moves and resizes the front window with keyboard
 
 It has no network code and no dependencies beyond macOS itself.
 
+<img src="docs/menu.png" width="308" alt="The Scooch menu, listing each window shape with its shortcut">
+
 ## Requirements
 
 - macOS 14 or later
@@ -38,12 +40,16 @@ Hold Control and Option (⌃⌥), then press:
 | C | Centre, same size |
 | Delete | Back to where it was before you used a shape |
 
+![The 15 built-in window shapes with their shortcuts](docs/shapes.png)
+
 Letters and numbers refer to key positions on a US keyboard. On other layouts, the key you press may have a different label.
 
 ## Change the shortcuts
 
 - **Draw a shape:** choose **Add My Own Shape…** from the menu.
 - **Edit the file:** choose **Edit Shortcuts File…**, save your changes, then choose **Reload Shortcuts**. The file explains its own format.
+
+<img src="docs/add-shape.png" width="600" alt="The Add My Own Shape window, with a shape drawn on the left two-thirds of the screen">
 
 Your shortcuts are in `~/Library/Application Support/Scooch/layouts.txt`. The `layouts.txt` in this repository only supplies the defaults the first time the app runs.
 
