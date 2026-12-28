@@ -5,7 +5,7 @@ import ServiceManagement
 import SwiftUI
 
 var configURL = FileManager.default.homeDirectoryForCurrentUser
-    .appendingPathComponent("Library/Application Support/WindowKeys/layouts.txt")
+    .appendingPathComponent("Library/Application Support/Scooch/layouts.txt")
 
 /// The heading a built-in shape is listed under.
 func group(of action: Action) -> String {
@@ -39,9 +39,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     func start() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.autosaveName = "WindowKeys"
+        statusItem.autosaveName = "Scooch"
         statusItem.button?.image = menuBarImage()
-        statusItem.button?.toolTip = "WindowKeys"
+        statusItem.button?.toolTip = "Scooch"
         menu.delegate = self
         statusItem.menu = menu
 
@@ -93,7 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         var errors: [String] = []
         for (i, s) in shortcuts.enumerated() {
             var ref: EventHotKeyRef?
-            let id = EventHotKeyID(signature: 0x574B_4559, id: UInt32(i))
+            let id = EventHotKeyID(signature: 0x5343_4348, id: UInt32(i))
             let status = RegisterEventHotKey(s.keys.keyCode, s.keys.modifiers, id, GetApplicationEventTarget(), 0, &ref)
             if status == noErr, let ref = ref { hotKeys.append(ref) } else {
                 errors.append("\(s.keys.display) (\(s.name)) couldn’t be turned on; another app may be using it")
@@ -165,7 +165,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         add("Reload Shortcuts", #selector(reload), symbol: "arrow.clockwise")
         add("Open at Login", #selector(toggleLogin)).state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit WindowKeys", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Quit Scooch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
     }
 
     func menuItem(_ index: Int, _ s: Shortcut, _ action: Selector, showKeys: Bool = true) -> NSMenuItem {

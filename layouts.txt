@@ -1,4 +1,4 @@
-# WindowKeys shortcuts
+# Scooch shortcuts
 #
 # Each line is:   keys = left  top  width  height   # name
 #
@@ -10,7 +10,7 @@
 # Modifier keys: ctrl, opt, cmd, shift
 # Other keys: a-z, 0-9, left, right, up, down, return, delete, space, tab, minus, equals
 #
-# After saving, choose "Reload Shortcuts" from the WindowKeys menu.
+# After saving, choose "Reload Shortcuts" from the Scooch menu.
 # Shapes you add with "Add My Own Shape..." go at the end, under "My shapes".
 
 ctrl+opt+left   = 0    0    1/2  1     # Left half

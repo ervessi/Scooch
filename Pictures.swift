@@ -11,7 +11,7 @@ func menuBarImage() -> NSImage {
         return true
     }
     image.isTemplate = true
-    image.accessibilityDescription = "WindowKeys"
+    image.accessibilityDescription = "Scooch"
     return image
 }
 
