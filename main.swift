@@ -20,7 +20,7 @@ if args.count >= 4, args[1] == "--apply", let pid = pid_t(args[2]) {
         usleep(150_000)
         let app = AXUIElementCreateApplication(pid)
         let w = attribute(app, kAXFocusedWindowAttribute) ?? attribute(app, kAXMainWindowAttribute)
-        let f = w.flatMap { frame(of: $0 as! AXUIElement) } ?? .null
+        guard let f = w.flatMap({ frame(of: $0 as! AXUIElement) }) else { print("no window to move"); exit(1) }
         print("\(ok ? "ok " : "no ") [\(spec)] -> x=\(Int(f.minX)) y=\(Int(f.minY)) w=\(Int(f.width)) h=\(Int(f.height))")
     }
     exit(0)
