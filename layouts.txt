@@ -1,0 +1,34 @@
+# WindowKeys shortcuts
+#
+# Each line is:   keys = left  top  width  height   # name
+#
+# Sizes are parts of the screen, as fractions (1/3) or percentages (60%).
+# left and top say where the window starts; 0 0 is the top left corner.
+# Example, 60% wide on the left:   ctrl+opt+1 = 0 0 60% 1   # Left 60%
+#
+# Special actions: center (keep size), restore (undo the last shape)
+# Modifier keys: ctrl, opt, cmd, shift
+# Other keys: a-z, 0-9, left, right, up, down, return, delete, space, tab, minus, equals
+#
+# After saving, choose "Reload Shortcuts" from the WindowKeys menu.
+
+ctrl+opt+left   = 0    0    1/2  1     # Left half
+ctrl+opt+right  = 1/2  0    1/2  1     # Right half
+ctrl+opt+up     = 0    0    1    1/2   # Top half
+ctrl+opt+down   = 0    1/2  1    1/2   # Bottom half
+
+ctrl+opt+d      = 0    0    1/3  1     # Left third
+ctrl+opt+f      = 1/3  0    1/3  1     # Middle third
+ctrl+opt+g      = 2/3  0    1/3  1     # Right third
+ctrl+opt+e      = 0    0    2/3  1     # Left two-thirds
+ctrl+opt+t      = 1/3  0    2/3  1     # Right two-thirds
+ctrl+opt+s      = 1/4  0    1/2  1     # Middle half
+
+ctrl+opt+u      = 0    0    1/2  1/2   # Top left corner
+ctrl+opt+i      = 1/2  0    1/2  1/2   # Top right corner
+ctrl+opt+j      = 0    1/2  1/2  1/2   # Bottom left corner
+ctrl+opt+k      = 1/2  1/2  1/2  1/2   # Bottom right corner
+
+ctrl+opt+return = 0    0    1    1     # Fill screen
+ctrl+opt+c      = center               # Centre, same size
+ctrl+opt+delete = restore              # Put it back
