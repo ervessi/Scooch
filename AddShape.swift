@@ -132,6 +132,12 @@ struct AddShapeView: View {
         draft.problem ?? draft.clash ?? (draft.recording ? "Esc to cancel" : "Click to change")
     }
 
+    // As wide as the window allows, in the proportions of the real screen.
+    private var previewSize: CGSize {
+        let height = min(340, 556 / draft.aspect)
+        return CGSize(width: height * draft.aspect, height: height)
+    }
+
     private var screen: some View {
         GeometryReader { g in
             let s = g.size
@@ -158,8 +164,8 @@ struct AddShapeView: View {
                              to: CGPoint(x: v.location.x / s.width, y: v.location.y / s.height))
             })
         }
-        .aspectRatio(draft.aspect, contentMode: .fit)
-        .frame(maxWidth: .infinity, maxHeight: 340)
+        .frame(width: previewSize.width, height: previewSize.height)
+        .frame(maxWidth: .infinity)
         .accessibilityLabel("Screen preview")
     }
 
