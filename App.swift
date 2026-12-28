@@ -134,7 +134,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         @discardableResult func add(_ title: String, _ action: Selector, symbol: String? = nil) -> NSMenuItem {
             let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
             item.target = self
-            if let symbol = symbol { item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil) }
+            if let symbol = symbol { setImage(NSImage(systemSymbolName: symbol, accessibilityDescription: nil), on: item) }
             menu.addItem(item)
             return item
         }
@@ -168,11 +168,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         menu.addItem(NSMenuItem(title: "Quit Scooch", action: #selector(NSApplication.terminate(_:)), keyEquivalent: ""))
     }
 
+    func setImage(_ image: NSImage?, on item: NSMenuItem) {
+        item.image = image
+        // macOS 27 hides menu pictures unless asked not to. Older developer tools don't have this setting.
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *) { item.preferredImageVisibility = .visible }
+        #endif
+    }
+
     func menuItem(_ index: Int, _ s: Shortcut, _ action: Selector, showKeys: Bool = true) -> NSMenuItem {
         let item = NSMenuItem(title: s.name, action: action, keyEquivalent: "")
         item.target = self
         item.tag = index
-        item.image = picture(for: s.action)
+        setImage(picture(for: s.action), on: item)
         if showKeys {
             let special: [String: Int] = ["left": NSLeftArrowFunctionKey, "right": NSRightArrowFunctionKey, "up": NSUpArrowFunctionKey,
                                           "down": NSDownArrowFunctionKey, "return": 13, "delete": 8, "space": 32, "tab": 9, "minus": 45, "equals": 61]

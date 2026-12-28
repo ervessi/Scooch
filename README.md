@@ -4,7 +4,7 @@ A small macOS menu bar app that moves and resizes the front window with keyboard
 
 It has no network code and no dependencies beyond macOS itself.
 
-<img src="docs/menu.png" width="308" alt="The Scooch menu, listing each window shape with its shortcut">
+<img src="docs/menu.png" width="337" alt="The Scooch menu, showing a small picture of each window shape beside its name and shortcut">
 
 ## Requirements
 
